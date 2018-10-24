@@ -149,4 +149,4 @@ Now you can create a class with step definitions for a simple test automation ap
     public void dummy() {
         LOGGER.info("Hey, I'm not an action");
     }
-}
+    }
