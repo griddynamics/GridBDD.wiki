@@ -93,7 +93,7 @@ Now you can create a class with step definitions for a simple test automation ap
 `test/steps/BaseEchoSteps.java`
 
     @Actions
-    public class BaseEchoSteps {
+public class BaseEchoSteps {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(BaseEchoSteps.class);
 
@@ -149,4 +149,4 @@ Now you can create a class with step definitions for a simple test automation ap
     public void dummy() {
         LOGGER.info("Hey, I'm not an action");
     }
-    }
+}
