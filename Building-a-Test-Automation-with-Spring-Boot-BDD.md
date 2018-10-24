@@ -91,6 +91,7 @@ The Spring Boot Maven plugin provides many convenient features:
 Now you can create a class with step definitions for a simple test automation application.
 
 `test/steps/BaseEchoSteps.java`
+
     @Actions
     public class BaseEchoSteps {
 
