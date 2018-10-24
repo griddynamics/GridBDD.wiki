@@ -180,3 +180,16 @@ Here you create an main class with the components:
 * `@ComponentScan` tells Spring to look for other components, configurations, and services in the hello package, allowing it to find the controllers.
 * `@EnableSprimber` tells Spring to add corresponding Sprimber engine beans to the context and configure all required bridges.
 * `@EnableAsync` tells Spring to enable support for `@Async` annotations
+
+## Run the test automation
+To run the application, execute:
+`mvn package && java -jar target/sprimber-test-1.0.1.jar`
+`mvn spring-boot:run`
+
+You expect to have `allure-results` folder in the root folder of the project with test automation results.
+Once you will be ready to view allure report, execute:
+`mvn allure:report`
+Maven target folder will contain folder site with allure report web application.
+
+## Summary
+Congratulations! You built a simple test automation application with Spring Boot and Sprimber and learned how it can ramp up your development pace. You also turned on some handy production services. This is only a small sampling of what Spring BDD can do. Checkout Spring Boot’s online docs if you want to dig deeper to standard Spring boot capabilities.
