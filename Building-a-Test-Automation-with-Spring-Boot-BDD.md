@@ -150,3 +150,33 @@ Now you can create a class with step definitions for a simple test automation ap
         LOGGER.info("Hey, I'm not an action");
     }
     }
+
+The `@Actions` marks this class as a source for step definitions. It contains `@Component` annotation, so this class also will be eligible for Spring class path scan. 
+Standard Cucumber annotations available when Cucumber bridge selected
+* `@Given`
+* `@When`
+* `@Then`
+* `@Before` `@BeforeStep`
+* `@After` `@AfterStep`
+## Create an Application class
+Here you create an main class with the components:
+
+`test/EchoTestBackend.java`
+
+    @SpringBootApplication
+    @EnableSprimber
+    @EnableAsync
+    public class EchoTestBackend {
+
+        public static void main(String[] args) throws Exception {
+           SpringApplication.exit(SpringApplication.run(EchoTestBackend.class));
+        }
+    }
+
+`@SpringBootApplication` is a convenience annotation that adds all of the following:
+
+* `@Configuration` tags the class as a source of bean definitions for the application context.
+* `@EnableAutoConfiguration` tells Spring Boot to start adding beans based on classpath settings, other beans, and various property settings. 
+* `@ComponentScan` tells Spring to look for other components, configurations, and services in the hello package, allowing it to find the controllers.
+* `@EnableSprimber` tells Spring to add corresponding Sprimber engine beans to the context and configure all required bridges.
+* `@EnableAsync` tells Spring to enable support for `@Async` annotations
