@@ -37,6 +37,7 @@ In a project directory of your choosing, create the following subdirectory struc
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
+    <groupId>com.griddynamics.qa</groupId>
     <artifactId>sprimber-test</artifactId>
 
     <dependencies>
@@ -80,3 +81,71 @@ In a project directory of your choosing, create the following subdirectory struc
         </plugins>
     </build>
 </project>
+
+The Spring Boot Maven plugin provides many convenient features:
+* It collects all the jars on the classpath and builds a single, runnable "über-jar", which makes it more convenient to execute and transport your service.
+* It searches for the public static void main() method to flag as a runnable class.
+* It provides a built-in dependency resolver that sets the version number to match Spring Boot dependencies. You can override any version you wish, but it will default to Boot’s chosen set of versions.
+
+## Create a simple test automation application
+Now you can create a class with step definitions for a simple test automation application.
+
+`test/steps/BaseEchoSteps.java`
+    @Actions
+public class BaseEchoSteps {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(BaseEchoSteps.class);
+
+    public BaseEchoSteps() {
+    }
+
+    @Before
+    public void before() {
+        LOGGER.info("Hey, I'm before action");
+    }
+
+    @BeforeStep
+    public void beforeStep() {
+        LOGGER.info("Hey, I'm beforeStep action");
+    }
+
+    @Given("^test given action$")
+    public void given() {
+        LOGGER.info("Hey, I'm given action");
+    }
+
+    @When("^test when action$")
+    public void when() {
+        LOGGER.info("Hey, I'm when action");
+    }
+
+    @When("some when action with param '{word}'")
+    public void whenWithParameters(String word) {
+        LOGGER.info("Hey, I'm when action with param {}", word);
+    }
+
+    @Then("test then action")
+    public void then() {
+        LOGGER.info("Hey, I'm then action");
+    }
+
+    @Then("every time failed action")
+    public void thenFail() {
+        LOGGER.info("Hey, I'm every time failed action");
+        Assertions.assertThat("true").as("True should never be false").isEqualTo("false");
+    }
+
+    @AfterStep
+    public void afterStep() {
+        LOGGER.info("Hey, I'm afterStep action");
+    }
+
+    @After
+    public void after() {
+        LOGGER.info("Hey, I'm after action");
+    }
+
+    public void dummy() {
+        LOGGER.info("Hey, I'm not an action");
+    }
+}
