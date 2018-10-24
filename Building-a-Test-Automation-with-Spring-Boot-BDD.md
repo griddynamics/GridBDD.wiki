@@ -95,9 +95,9 @@ Now you can create a class with step definitions for a simple test automation ap
     @Actions
     public class BaseEchoSteps {
 
-        private static final Logger LOGGER = LoggerFactory.getLogger(BaseEchoSteps.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(BaseEchoSteps.class);
 
-        public BaseEchoSteps() {
+    public BaseEchoSteps() {
     }
 
     @Before
