@@ -48,8 +48,8 @@ Spimber provide the ability to precisely select and match exception by types. `E
 To tell Sprimber which exception should provide Failed or Skipped status next beans available:
 
         @Bean
-        public List<String> skippedExceptionNames() {
-            List<String> skippedExceptions = new ArrayList<>();
+        public Set<String> skippedExceptionNames() {
+            Set<String> skippedExceptions = new HashSet<>();
             skippedExceptions.add("org.junit.AssumptionViolatedException");
             skippedExceptions.add("org.junit.internal.AssumptionViolatedException");
             skippedExceptions.add("org.testng.SkipException");
@@ -57,8 +57,8 @@ To tell Sprimber which exception should provide Failed or Skipped status next be
         }
 
         @Bean
-        public List<String> failedExceptionNames() {
-            List<String> failedExceptions = new ArrayList<>();
+        public Set<String> failedExceptionNames() {
+            Set<String> failedExceptions = new HashSet<>();
             failedExceptions.add("java.lang.AssertionError");
             return failedExceptions;
         }
@@ -82,7 +82,7 @@ Similar strategy exist for Sprimber allure plugin. Next bean available by defaul
 By default Sprimber treat each test case as atomic execution unit. So, parallel execution available at scenario level. By default next `Executor` responsible for scenario exection
 
     @Bean(SPRIMBER_EXECUTOR_NAME)
-    @ConditionalOnMissingBean
+    @ConditionalOnMissingBean // part of core code. in the client code conditional annotation doesn't required
     public Executor asyncExecutor() {
         ThreadPoolTaskExecutor taskExecutor = new ThreadPoolTaskExecutor();
         taskExecutor.setCorePoolSize(3);
