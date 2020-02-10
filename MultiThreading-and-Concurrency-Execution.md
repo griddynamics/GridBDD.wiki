@@ -5,6 +5,7 @@ Sprimber adapter for Cucumber/Gherkin syntax supports next container-like Node r
 * testCase
 * test
 * stepContainer
+
 Each node can be executed using it's own executor or executed synchronously using the current thread. To achieve it node execution engine looking for executor beans by mask `{node_role}Executor`
 ## Default Settings
 By default Sprimber supports concurrency execution on test level, for this default implementation of bean `testExecutor` present in configuration. 
